@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dia dos Namorados • Everest & CVC</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800;900&family=Great+Vibes&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  font-family:'Montserrat',sans-serif;
+  background:
+    radial-gradient(circle at top left,rgba(255,0,98,.28),transparent 30%),
+    radial-gradient(circle at top right,rgba(0,102,255,.14),transparent 30%),
+    radial-gradient(circle at bottom center,rgba(255,0,85,.16),transparent 35%),
+    linear-gradient(135deg,#fffdf9,#f3ebe1);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:30px;
+  color:#20252b;
+}
+
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;}
+.blur{position:absolute;width:500px;height:500px;border-radius:50%;filter:blur(120px);opacity:.35;}
+.blur1{background:#ff0055;top:-150px;left:-100px;}
+.blur2{background:#0047ff;bottom:-150px;right:-120px;}
+
+.route{position:absolute;border:2px dashed rgba(229,0,70,.28);border-radius:50%;}
+.route1{width:300px;height:120px;left:-90px;top:70px;transform:rotate(20deg);}
+.route2{width:320px;height:140px;right:-100px;bottom:90px;transform:rotate(-22deg);}
+.route3{width:420px;height:170px;left:34%;top:30px;transform:rotate(-10deg);opacity:.4;}
+.route4{width:360px;height:150px;left:18%;bottom:40px;transform:rotate(10deg);opacity:.3;}
+
+.float{position:absolute;animation:float 5s ease-in-out infinite;opacity:.9;}
+.float1{top:7%;left:7%;font-size:42px;color:#ff0055;}
+.float2{top:15%;right:8%;font-size:40px;color:#0047ff;animation-delay:1s;}
+.float3{bottom:12%;left:10%;font-size:36px;color:#ff0055;animation-delay:2s;}
+.float4{bottom:8%;right:10%;font-size:40px;color:#ff0055;animation-delay:.5s;}
+.float5{top:42%;left:4%;font-size:40px;color:#20252b;animation-delay:1.4s;}
+.float6{top:48%;right:4%;font-size:42px;color:#0047ff;animation-delay:2.2s;}
+.float7{top:30%;left:13%;font-size:30px;color:#ff0055;animation-delay:.7s;}
+.float8{bottom:28%;right:14%;font-size:32px;color:#ff0055;animation-delay:1.7s;}
+
+@keyframes float{
+  0%,100%{transform:translateY(0) rotate(-8deg);}
+  50%{transform:translateY(-14px) rotate(8deg);}
+}
+
+.hearts span{
+  position:absolute;
+  color:rgba(255,0,85,.18);
+  animation:rise 10s linear infinite;
+  bottom:-80px;
+}
+.hearts span:nth-child(1){left:5%;font-size:22px;animation-delay:0s;}
+.hearts span:nth-child(2){left:15%;font-size:40px;animation-delay:2s;}
+.hearts span:nth-child(3){left:28%;font-size:26px;animation-delay:4s;}
+.hearts span:nth-child(4){left:42%;font-size:36px;animation-delay:1s;}
+.hearts span:nth-child(5){left:58%;font-size:24px;animation-delay:3s;}
+.hearts span:nth-child(6){left:71%;font-size:44px;animation-delay:5s;}
+.hearts span:nth-child(7){left:82%;font-size:28px;animation-delay:1.5s;}
+.hearts span:nth-child(8){left:93%;font-size:34px;animation-delay:3.5s;}
+
+@keyframes rise{
+  0%{transform:translateY(0) rotate(0deg);opacity:0;}
+  20%{opacity:1;}
+  100%{transform:translateY(-120vh) rotate(360deg);opacity:0;}
+}
+
+.wrapper{
+  width:100%;
+  max-width:1280px;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:28px;
+  position:relative;
+  z-index:2;
+}
+
+.hero,.formBox{
+  border-radius:40px;
+  background:rgba(255,255,255,.74);
+  backdrop-filter:blur(22px);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 25px 80px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.8);
+  overflow:hidden;
+  animation:enter .9s ease;
+}
+
+@keyframes enter{
+  from{opacity:0;transform:translateY(40px) scale(.96);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+
+.hero{padding:40px;position:relative;}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:24px;
+}
+
+.logoEverest{
+  width:320px;
+  max-height:170px;
+  object-fit:contain;
+  display:block;
+  filter:drop-shadow(0 12px 28px rgba(0,0,0,.22));
+}
+
+.cvc{
+  color:#0047ff;
+  font-weight:900;
+  text-align:right;
+  line-height:.9;
+  font-size:30px;
+}
+
+.cvc small{
+  display:block;
+  color:#20252b;
+  font-size:12px;
+  margin-top:5px;
+}
+
+.miniText{
+  text-align:center;
+  color:#ff0055;
+  font-weight:900;
+  letter-spacing:2px;
+  font-size:12px;
+  text-transform:uppercase;
+}
+
+.bigTitle{
+  text-align:center;
+  margin-top:10px;
+  line-height:.82;
+  text-transform:uppercase;
+  font-family:'Anton',sans-serif;
+  font-size:92px;
+  color:#20252b;
+}
+
+.bigTitle span{
+  color:#ff0055;
+  display:inline-block;
+  animation:heart 1.2s infinite;
+}
+
+@keyframes heart{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.18);}
+}
+
+.sub{
+  text-align:center;
+  margin-top:20px;
+  font-weight:800;
+  text-transform:uppercase;
+  font-size:15px;
+}
+
+.sub strong{color:#ff0055;}
+
+.photos{
+  position:relative;
+  height:300px;
+  margin:38px 0 20px;
+}
+
+.photo{
+  position:absolute;
+  width:52%;
+  height:230px;
+  border-radius:22px;
+  background-size:cover;
+  background-position:center;
+  border:12px solid white;
+  box-shadow:0 18px 40px rgba(0,0,0,.22);
+  transition:.35s;
+}
+
+.photo:hover{transform:scale(1.04) rotate(0deg);}
+
+.photo1{
+  left:0;
+  top:25px;
+  transform:rotate(-7deg);
+  background-image:linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.05)),url('./floripa01.png');
+}
+
+.photo2{
+  right:0;
+  top:0;
+  transform:rotate(8deg);
+  background-image:linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.05)),url('./floripa02.jpg');
+}
+
+.stamp{
+  position:absolute;
+  left:50%;
+  bottom:0;
+  transform:translateX(-50%);
+  background:white;
+  border-radius:999px;
+  padding:14px 22px;
+  font-weight:900;
+  box-shadow:0 14px 30px rgba(0,0,0,.18);
+  color:#ff0055;
+  z-index:5;
+}
+
+.trip{text-align:center;}
+
+.trip small{
+  font-size:13px;
+  text-transform:uppercase;
+  font-weight:900;
+}
+
+.tripTitle{
+  margin-top:6px;
+  line-height:.9;
+  text-transform:uppercase;
+  font-family:'Anton',sans-serif;
+  font-size:78px;
+  color:#20252b;
+}
+
+.tripTitle span{color:#ff0055;}
+
+.bottomPhrase{
+  margin-top:10px;
+  font-size:20px;
+  text-transform:uppercase;
+  font-weight:900;
+}
+
+.bottomPhrase strong{color:#ff0055;}
+
+.formBox{
+  padding:38px;
+  position:relative;
+}
+
+.formBox::before{
+  content:"❤";
+  position:absolute;
+  top:18px;
+  right:25px;
+  font-size:76px;
+  color:rgba(255,0,85,.08);
+  transform:rotate(-14deg);
+}
+
+.tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:#20252b;
+  color:white;
+  padding:10px 18px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:900;
+  text-transform:uppercase;
+  margin-bottom:22px;
+}
+
+.formTitle{
+  font-family:'Great Vibes',cursive;
+  font-size:72px;
+  line-height:.9;
+  color:#ff0055;
+  text-shadow:0 10px 24px rgba(255,0,85,.13);
+}
+
+.formDesc{
+  margin:14px 0 26px;
+  color:#555;
+  line-height:1.6;
+  font-weight:600;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-bottom:26px;
+}
+
+.card{
+  padding:18px;
+  border-radius:22px;
+  background:linear-gradient(135deg,#fff7f9,#fff);
+  border:1px solid #ffd9e5;
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 30px rgba(255,0,85,.12);
+}
+
+.cardIcon{font-size:28px;margin-bottom:8px;}
+.cardTitle{font-size:13px;font-weight:900;margin-bottom:4px;}
+.cardText{font-size:12px;color:#666;line-height:1.4;}
+
+label{
+  display:block;
+  margin:15px 0 8px;
+  font-size:12px;
+  font-weight:900;
+  text-transform:uppercase;
+}
+
+.inputWrap{position:relative;}
+
+.inputIcon{
+  position:absolute;
+  left:18px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:16px;
+  opacity:.5;
+}
+
+input{
+  width:100%;
+  height:60px;
+  border-radius:18px;
+  border:2px solid #efe5dc;
+  background:white;
+  padding:0 18px 0 50px;
+  font-size:15px;
+  outline:none;
+  transition:.25s;
+  font-family:'Montserrat',sans-serif;
+}
+
+input:focus{
+  border-color:#ff0055;
+  transform:translateY(-2px);
+  box-shadow:0 0 0 5px rgba(255,0,85,.12);
+}
+
+.termsBox{
+  margin-top:22px;
+  padding:16px;
+  border-radius:18px;
+  background:#fff7f9;
+  border:1px solid #ffd9e5;
+}
+
+.checkContainer{
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  cursor:pointer;
+}
+
+.checkContainer input{
+  display:none;
+}
+
+.checkmark{
+  min-width:25px;
+  height:25px;
+  border-radius:8px;
+  border:2px solid #ff0055;
+  margin-top:2px;
+  position:relative;
+  transition:.2s;
+  background:white;
+}
+
+.checkContainer input:checked + .checkmark{
+  background:#ff0055;
+}
+
+.checkContainer input:checked + .checkmark::after{
+  content:"✓";
+  position:absolute;
+  color:white;
+  font-weight:900;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-55%);
+}
+
+.checkText{
+  font-size:13px;
+  line-height:1.5;
+  color:#555;
+  font-weight:600;
+  text-transform:none;
+}
+
+.openTerms{
+  color:#ff0055;
+  font-weight:800;
+  cursor:pointer;
+  text-decoration:underline;
+  font-size:13px;
+  font-family:'Montserrat',sans-serif;
+  transition:.2s;
+}
+
+.openTerms:hover{
+  opacity:.7;
+}
+
+button{
+  width:100%;
+  height:64px;
+  margin-top:24px;
+  border:none;
+  border-radius:22px;
+  background:linear-gradient(135deg,#ff0055,#ff3576);
+  color:white;
+  font-size:15px;
+  font-weight:900;
+  text-transform:uppercase;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 18px 40px rgba(255,0,85,.34);
+  transition:.3s;
+}
+
+button::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-80%;
+  width:45%;
+  height:100%;
+  background:rgba(255,255,255,.3);
+  transform:skewX(-20deg);
+  transition:.6s;
+}
+
+button:hover{
+  transform:translateY(-4px);
+  box-shadow:0 24px 50px rgba(255,0,85,.44);
+}
+
+button:hover::before{left:140%;}
+button:disabled{opacity:.7;cursor:not-allowed;transform:none;}
+
+.message{
+  display:none;
+  margin-top:18px;
+  background:#fff1f6;
+  color:#ff0055;
+  padding:16px;
+  border-radius:18px;
+  text-align:center;
+  font-weight:800;
+}
+
+.rules{
+  margin-top:22px;
+  background:#f7f1eb;
+  padding:18px;
+  border-radius:20px;
+  font-size:11px;
+  line-height:1.5;
+  color:#666;
+  text-align:center;
+}
+
+.modalOverlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  backdrop-filter:blur(6px);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  z-index:9999;
+}
+
+.modalContent{
+  width:100%;
+  max-width:780px;
+  max-height:86vh;
+  overflow:hidden;
+  border-radius:30px;
+  background:white;
+  box-shadow:0 25px 80px rgba(0,0,0,.35);
+  animation:modalEnter .3s ease;
+}
+
+@keyframes modalEnter{
+  from{opacity:0;transform:translateY(20px) scale(.96);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+
+.modalHeader{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:24px 28px;
+  border-bottom:1px solid #eee;
+  background:linear-gradient(135deg,#fff7f9,#fff);
+}
+
+.modalHeader h2{
+  font-size:36px;
+  color:#ff0055;
+  font-family:'Great Vibes',cursive;
+}
+
+.closeModal{
+  border:none;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:#fff1f6;
+  color:#ff0055;
+  font-size:18px;
+  cursor:pointer;
+  font-weight:900;
+  margin-top:0;
+  box-shadow:none;
+}
+
+.closeModal:hover{
+  transform:none;
+  box-shadow:none;
+}
+
+.modalBody{
+  padding:28px;
+  overflow-y:auto;
+  max-height:70vh;
+}
+
+.modalBody h3{
+  margin-top:22px;
+  margin-bottom:10px;
+  color:#ff0055;
+  font-size:18px;
+}
+
+.modalBody p,.modalBody li{
+  line-height:1.7;
+  color:#555;
+  margin-bottom:12px;
+  font-size:14px;
+}
+
+.modalBody ul{
+  padding-left:20px;
+}
+
+@media(max-width:1000px){
+  .wrapper{grid-template-columns:1fr;}
+  .bigTitle{font-size:64px;}
+  .tripTitle{font-size:54px;}
+}
+
+@media(max-width:600px){
+  body{padding:14px;}
+  .hero,.formBox{padding:24px;border-radius:28px;}
+  .logoEverest{width:230px;}
+  .bigTitle{font-size:50px;}
+  .tripTitle{font-size:42px;}
+  .photos{height:220px;}
+  .photo{height:160px;}
+  .cards{grid-template-columns:1fr;}
+  .formTitle{font-size:56px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+  <div class="blur blur1"></div>
+  <div class="blur blur2"></div>
+
+  <div class="route route1"></div>
+  <div class="route route2"></div>
+  <div class="route route3"></div>
+  <div class="route route4"></div>
+
+  <div class="float float1">✈</div>
+  <div class="float float2">♡</div>
+  <div class="float float3">❤</div>
+  <div class="float float4">✈</div>
+  <div class="float float5">🧳</div>
+  <div class="float float6">🌴</div>
+  <div class="float float7">💌</div>
+  <div class="float float8">🎟️</div>
+
+  <div class="hearts">
+    <span>❤</span><span>♡</span><span>❤</span><span>♡</span>
+    <span>❤</span><span>♡</span><span>❤</span><span>♡</span>
+  </div>
+</div>
+
+<div class="wrapper">
+
+  <section class="hero">
+    <div class="top">
+      <img src="./logo-everest.png" class="logoEverest" alt="Everest">
+
+      <div class="cvc">
+        CVC
+        <small>GUARÁ</small>
+      </div>
+    </div>
+
+    <div class="miniText">O amor te veste</div>
+
+    <div class="bigTitle">
+      Dia dos<br>
+      Nam<span>❤</span>rados
+    </div>
+
+    <div class="sub">
+      A <strong>Everest</strong> com a <strong>CVC Guará</strong> te levam
+    </div>
+
+    <div class="photos">
+      <div class="photo photo1"></div>
+      <div class="photo photo2"></div>
+      <div class="stamp">Floripa espera vocês 💘</div>
+    </div>
+
+    <div class="trip">
+      <small>Compre na Everest e concorra a uma</small>
+      <div class="tripTitle">Viagem <span>para</span> Floripa</div>
+      <div class="bottomPhrase">para viajar com quem <strong>você ama</strong></div>
+    </div>
+  </section>
+
+  <section class="formBox">
+    <div class="tag">✨ Campanha Oficial Everest & CVC</div>
+
+    <div class="formTitle">Cadastre seu cupom</div>
+
+    <div class="formDesc">
+      Preencha seus dados para participar do sorteio e viver uma experiência inesquecível em Floripa.
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="cardIcon">🌊</div>
+        <div class="cardTitle">Destino Especial</div>
+        <div class="cardText">Uma viagem incrível para Floripa.</div>
+      </div>
+
+      <div class="card">
+        <div class="cardIcon">❤️</div>
+        <div class="cardTitle">Dia dos Namorados</div>
+        <div class="cardText">Viva essa experiência com quem você ama.</div>
+      </div>
+
+      <div class="card">
+        <div class="cardIcon">✈️</div>
+        <div class="cardTitle">Experiência Premium</div>
+        <div class="cardText">Campanha exclusiva Everest & CVC.</div>
+      </div>
+
+      <div class="card">
+        <div class="cardIcon">🎁</div>
+        <div class="cardTitle">Mais Cupons</div>
+        <div class="cardText">Mais compras, mais chances de ganhar.</div>
+      </div>
+    </div>
+
+  <form id="form">
+  <label>Nome completo</label>
+  <div class="inputWrap">
+    <div class="inputIcon">👤</div>
+    <input type="text" id="nome" name="nome" required>
+  </div>
+
+  <label>CPF</label>
+  <div class="inputWrap">
+    <div class="inputIcon">🪪</div>
+    <input type="text" id="cpf" name="cpf" maxlength="14" required>
+  </div>
+
+  <label>Vendedor</label>
+  <div class="inputWrap">
+    <div class="inputIcon">🏷️</div>
+    <input type="text" id="vendedor" name="vendedor" required>
+  </div>
+
+  <label>Número do cupom</label>
+  <div class="inputWrap">
+    <div class="inputIcon">🎟️</div>
+    <input type="text" id="cupom" name="cupom" required>
+  </div>
+
+  <input type="hidden" name="aceite" value="SIM">
+
+  <div class="termsBox">
+    <label class="checkContainer">
+      <input type="checkbox" id="aceiteCheck">
+      <span class="checkmark"></span>
+      <span class="checkText">
+        Li e concordo com o
+        <span class="openTerms" onclick="abrirModal()">
+          regulamento da campanha
+        </span>
+      </span>
+    </label>
+  </div>
+
+  <button type="submit" id="btn">Participar do sorteio</button>
+</form>
+
+
+
+    <div class="message" id="message"></div>
+
+    <div class="rules">
+      A cada R$100 em compras, você recebe 1 cupom para participar do sorteio.
+      Consulte o regulamento completo da campanha.
+    </div>
+  </section>
+
+</div>
+
+<div class="modalOverlay" id="modal">
+  <div class="modalContent">
+    <div class="modalHeader">
+      <h2>Regulamento da Campanha</h2>
+      <button class="closeModal" onclick="fecharModal()">✕</button>
+    </div>
+
+<div class="modalBody">
+
+  <h3>Campanha “O Amor Te Veste. A Everest Te Leva.”</h3>
+
+  <h3>1. Da campanha</h3>
+  <p>
+    A campanha promocional “O Amor Te Veste. A Everest Te Leva.” é realizada pelas
+    Lojas Everest, em parceria com a CVC Guaratinguetá, com o objetivo de premiar
+    01 (um) cliente participante com 01 (um) voucher de viagem no valor de
+    R$ 2.000,00 (dois mil reais).
+  </p>
+
+  <h3>2. Período de participação</h3>
+  <p>
+    A campanha será válida no período de 26 de maio de 2026 até 14 de junho de 2026,
+    respeitando o horário de funcionamento das lojas participantes.
+  </p>
+
+  <p>
+    O sorteio será realizado no dia 16 de junho de 2026, durante a live oficial da
+    Everest, em horário previamente divulgado nos canais oficiais da marca.
+  </p>
+
+  <h3>3. Como participar</h3>
+  <p>
+    Durante o período promocional, a cada R$ 100,00 (cem reais) em compras realizadas
+    nas lojas participantes da Everest, o cliente receberá 01 (um) cupom digital
+    para participar do sorteio.
+  </p>
+
+  <p>
+    O cupom será disponibilizado no momento da compra e deverá ser devidamente
+    cadastrado no aplicativo oficial da Everest, sendo obrigatório que o participante
+    possua cadastro ativo e atualizado.
+  </p>
+
+  <ul>
+    <li>Compra de R$ 100,00 = 01 cupom;</li>
+    <li>Compra de R$ 250,00 = 02 cupons;</li>
+    <li>Compra de R$ 500,00 = 05 cupons.</li>
+  </ul>
+
+  <p>
+    Valores residuais inferiores a R$ 100,00 não serão cumulativos para geração
+    de novos cupons.
+  </p>
+
+  <h3>4. Do prêmio</h3>
+  <p>
+    Será sorteado 01 (um) voucher de viagem no valor de R$ 2.000,00 (dois mil reais),
+    para utilização junto à CVC Guaratinguetá, parceira oficial da campanha.
+  </p>
+
+  <ul>
+    <li>
+      O voucher poderá ser utilizado para escolha do destino de preferência do ganhador,
+      sujeito à disponibilidade, regras e condições da agência parceira;
+    </li>
+
+    <li>
+      Caso o valor total da viagem escolhida ultrapasse R$ 2.000,00, a diferença deverá
+      ser integralmente paga pelo ganhador;
+    </li>
+
+    <li>
+      Caso a viagem escolhida possua valor inferior ao voucher, não haverá reembolso,
+      crédito residual ou conversão em dinheiro;
+    </li>
+
+    <li>
+      O prêmio é pessoal e intransferível, não podendo ser convertido em dinheiro.
+    </li>
+  </ul>
+
+  <h3>5. Do sorteio</h3>
+  <p>
+    O sorteio será realizado no dia 16 de junho de 2026, durante a live oficial da Everest.
+  </p>
+
+  <p>
+    O cliente contemplado será comunicado por meio dos canais de contato informados
+    em seu cadastro no aplicativo Everest.
+  </p>
+
+  <p>
+    Caso não seja possível localizar o ganhador no prazo de até 07 (sete) dias corridos
+    após a realização do sorteio, a organização poderá realizar novo sorteio, conforme
+    critérios internos da campanha.
+  </p>
+
+  <h3>6. Elegibilidade</h3>
+  <p>
+    Poderão participar da campanha:
+  </p>
+
+  <ul>
+    <li>Pessoas físicas;</li>
+    <li>Maiores de 18 (dezoito) anos;</li>
+    <li>Com cadastro ativo e atualizado no aplicativo oficial da Everest;</li>
+    <li>
+      Que realizarem compras dentro do período promocional, conforme os critérios
+      deste regulamento.
+    </li>
+  </ul>
+
+  <h3>7. Validade e utilização do prêmio</h3>
+
+  <p>
+    O voucher deverá ser utilizado preferencialmente em períodos de baixa temporada,
+    conforme disponibilidade da agência parceira.
+  </p>
+
+  <ul>
+    <li>
+      O agendamento da viagem deverá ser solicitado com antecedência mínima
+      de 90 (noventa) dias;
+    </li>
+
+    <li>
+      Caso o participante deseje viajar em período diferente, categoria superior
+      ou destino cujo valor ultrapasse o voucher disponibilizado, será de sua
+      responsabilidade o pagamento da diferença correspondente.
+    </li>
+  </ul>
+
+  <h3>8. Uso de imagem e dados</h3>
+
+  <p>
+    Ao participar da campanha, o participante autoriza, de forma gratuita e mediante
+    consentimento, a utilização de seu nome, imagem, voz e conteúdo relacionado
+    à premiação pelas Lojas Everest e pela CVC Guaratinguetá para fins institucionais,
+    promocionais e de divulgação da campanha, em quaisquer meios de comunicação,
+    físicos ou digitais, pelo prazo de até 12 (doze) meses após a realização do sorteio.
+  </p>
+
+  <p>
+    Os dados coletados serão utilizados exclusivamente para fins de operacionalização
+    da campanha, contato com os participantes e divulgação do resultado, respeitando
+    a legislação vigente de proteção de dados.
+  </p>
+
+  <h3>9. Disposições gerais</h3>
+
+  <ul>
+    <li>Os cupons gerados são pessoais e intransferíveis;</li>
+
+    <li>
+      Compras canceladas, estornadas ou devolvidas invalidarão automaticamente
+      os cupons correspondentes;
+    </li>
+
+    <li>
+      A participação nesta campanha implica na aceitação integral deste regulamento;
+    </li>
+
+    <li>
+      Casos omissos serão analisados e decididos pela organização da campanha.
+    </li>
+  </ul>
+
+</div>
+</div>
+
+<!-- no seu HTML, mantenha tudo igual e substitua APENAS o script final por este -->
+
+<!-- COLE TODO O SEU HTML IGUAL, MAS SUBSTITUA APENAS O SCRIPT FINAL POR ESTE -->
+
+<script>
+const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbx5F6NqCMznwPjP-RKQ26otNLtKn87N7wGlaWyAxMunCBf7mZyx149JAcS8Clel1LQR2A/exec';
+function abrirModal(){
+  document.getElementById('modal').style.display = 'flex';
+}
+
+function fecharModal(){
+  document.getElementById('modal').style.display = 'none';
+}
+
+const cpfInput = document.getElementById('cpf');
+
+cpfInput.addEventListener('input', function(){
+  let v = this.value.replace(/\D/g,'');
+  v = v.replace(/(\d{3})(\d)/,'$1.$2');
+  v = v.replace(/(\d{3})(\d)/,'$1.$2');
+  v = v.replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+  this.value = v;
+});
+
+function enviarPlanilha(dados){
+  return new Promise((resolve) => {
+    const callbackName = 'callback_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+
+    window[callbackName] = function(resposta){
+      resolve(resposta);
+      delete window[callbackName];
+      script.remove();
+    };
+
+    const params = new URLSearchParams({
+      ...dados,
+      callback: callbackName,
+      t: Date.now()
+    });
+
+    const script = document.createElement('script');
+    script.src = WEB_APP_URL + '?' + params.toString();
+
+    script.onerror = function(){
+      resolve({ ok:false, message:'Erro ao conectar com a planilha.' });
+      delete window[callbackName];
+      script.remove();
+    };
+
+    document.body.appendChild(script);
+  });
+}
+
+document.getElementById('form').addEventListener('submit', async function(e){
+  e.preventDefault();
+
+  const msg = document.getElementById('message');
+  const btn = document.getElementById('btn');
+  const aceite = document.getElementById('aceiteCheck');
+
+  if(!aceite.checked){
+    msg.style.display = 'block';
+    msg.innerText = 'Você precisa aceitar o regulamento da campanha para participar.';
+    return;
+  }
+
+  const dados = {
+    nome: document.getElementById('nome').value.trim(),
+    cpf: document.getElementById('cpf').value.trim(),
+    vendedor: document.getElementById('vendedor').value.trim(),
+    cupom: document.getElementById('cupom').value.trim(),
+    aceite: 'SIM'
+  };
+
+  btn.disabled = true;
+  btn.innerText = 'Enviando...';
+
+  const resposta = await enviarPlanilha(dados);
+
+  if(resposta.ok){
+    msg.style.display = 'block';
+    msg.innerText = 'Cadastro realizado com sucesso! Boa sorte no sorteio ❤️';
+    document.getElementById('form').reset();
+  } else {
+    msg.style.display = 'block';
+    msg.innerText = resposta.message || 'Erro ao salvar na planilha.';
+  }
+
+  btn.disabled = false;
+  btn.innerText = 'Participar do sorteio';
+});
+</script>
+</body>
+</html>
